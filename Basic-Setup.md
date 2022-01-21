@@ -23,6 +23,10 @@ To run the bot for testing you need the following environment variables setup:
 | owner | This should be the owners discord user ID (this is no longer used but I may use this in the future for testing commands) |
 | TEST_MODE | This should be set to 1 if you are testing SlashBot on a local machine in a single guild (much faster command update times) |
 | TESTING_GUILD | This is the ID of the guild that you are testing SlashBot in (required when in TEST_MODE) |
+| REDIS_CACHE | Set to "True" if Redis cache should be used (currently used for image command) |
+| REDIS_IP | Your Redis instance IP (required when using REDIS_CACHE) |
+| REDIS_PORT | Your Redis instance port (required when using REDIS_CACHE) |
+| REDIS_AUTH | Your Redis instance pre shared key (required when using REDIS_CACHE) |
 
 Then, to actually run the bot you must use gunicorn.
 
@@ -38,6 +42,10 @@ export owmkey=
 export owner=
 export TEST_MODE=1
 export TESTING_GUILD=
+export REDIS_CACHE=
+export REDIS_IP=
+export REDIS_PORT=
+export REDIS_AUTH=
 
 gunicorn --bind :5000 --workers 1 --threads 8 --timeout 0 main:app
 ```
